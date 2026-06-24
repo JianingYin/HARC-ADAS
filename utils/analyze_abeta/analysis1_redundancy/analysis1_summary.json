@@ -1,0 +1,25 @@
+{
+  "n_rows_usable": 69,
+  "n_patients_usable": 47,
+  "abeta_roi_cols": [
+    "ABETA_ROI_amyloid_cortical_composite__mean",
+    "ABETA_ROI_posterior_cingulate__mean",
+    "ABETA_ROI_precuneus__mean",
+    "ABETA_ROI_angular__mean",
+    "ABETA_ROI_middle_temporal__mean",
+    "ABETA_ROI_inferior_temporal__mean",
+    "ABETA_ROI_parietal_composite__mean",
+    "ABETA_ROI_frontal_composite__mean"
+  ],
+  "covariates_for_partial_corr": [
+    "AGE",
+    "PTGENDER",
+    "PTEDUCAT",
+    "ADAS-13",
+    "delta_time"
+  ],
+  "pca_pc1_explained_variance": 0.9695968830781903,
+  "pc1_vs_csf_pearson_r": -0.08345051750785405,
+  "pc1_vs_csf_pearson_p": 0.49541679485601997,
+  "interpretation_hint": "High ROI-ROI correlations or PC1 variance indicate internal Aβ PET ROI collapse; high |ROI-vs-CSF| or |PC1-vs-CSF| indicates CSF overlap."
+}

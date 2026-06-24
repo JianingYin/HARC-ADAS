@@ -1,0 +1,22 @@
+{
+  "ablation_key": "B2_no_shortcut_adapter",
+  "ablation_id": "B2",
+  "display_name": "HARC_ADAS w/o modality shortcut adapter",
+  "component_status": "removed_shortcut_adapter",
+  "note": "Disable modality shortcut adapter and shortcut-specific regularization. The main gated residual heads are retained.",
+  "flags": [
+    "--no_modality_shortcut",
+    "--shortcut_l2_weight",
+    "0.0",
+    "--shortcut_safe_loss_weight",
+    "0.0"
+  ],
+  "train_seed": 42,
+  "split_seed": 42,
+  "oof_seed": 42,
+  "script_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\00_scripts\\train_HARC_ADAS_A2_v9_3_no_roi_transformer.py",
+  "data_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_roi.csv",
+  "split_json_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\HARC_ADAS_paper_experiments\\00_fixed_split\\fixed_patient_split_seed42.json",
+  "output_dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\03_ablation_study\\B2_no_shortcut_adapter",
+  "metrics_filename": "metrics_HARC_ADAS_A2_v9_3.json"
+}

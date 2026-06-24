@@ -1,0 +1,11 @@
+seed,feature,target,pearson_r,p_value,sample_count
+42,abeta_pc1_raw,backbone_residual,-0.02468388825899453,0.360921882828201,1372
+42,abeta_pc1_residualized_against_csf,backbone_residual,-0.030688735061813296,0.2559740908410596,1372
+143,abeta_pc1_raw,backbone_residual,0.060483019612663017,0.023628415435867654,1400
+143,abeta_pc1_residualized_against_csf,backbone_residual,0.05869790726919377,0.02807716190678914,1400
+244,abeta_pc1_raw,backbone_residual,0.0011613755091849638,0.9659947686222755,1350
+244,abeta_pc1_residualized_against_csf,backbone_residual,0.0006599454940515634,0.9806727483730514,1350
+345,abeta_pc1_raw,backbone_residual,-0.039521961243474624,0.13701596867269308,1417
+345,abeta_pc1_residualized_against_csf,backbone_residual,-0.023354683680685676,0.3796801727219082,1417
+446,abeta_pc1_raw,backbone_residual,-0.03174076225281247,0.23195756660567796,1420
+446,abeta_pc1_residualized_against_csf,backbone_residual,-0.04839830390663294,0.06826550149871909,1420

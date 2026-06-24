@@ -1,0 +1,76 @@
+{
+  "model_name": "gru",
+  "feature_set": "adas_only",
+  "best_epoch": 39,
+  "best_val_mae": 3.315784251879132,
+  "train": {
+    "loss": NaN,
+    "mae": 3.3582728050070525,
+    "rmse": 4.700766588653435,
+    "r2": 0.8423016023164341
+  },
+  "val": {
+    "loss": NaN,
+    "mae": 3.315784251879132,
+    "rmse": 4.530387530374347,
+    "r2": 0.8414706514644443
+  },
+  "test": {
+    "loss": NaN,
+    "mae": 3.351426668625021,
+    "rmse": 4.6086139038363925,
+    "r2": 0.8538123189692111
+  },
+  "baseline": {
+    "val_persistence": {
+      "loss": NaN,
+      "mae": 3.626868686868687,
+      "rmse": 4.973194669793776,
+      "r2": 0.8089663431466877
+    },
+    "test_persistence": {
+      "loss": NaN,
+      "mae": 3.771788268955651,
+      "rmse": 5.189428576987155,
+      "r2": 0.8146429102103061
+    }
+  },
+  "config": {
+    "data_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_embeddings.xlsx",
+    "sheet_name": "master_with_embeddings",
+    "output_dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\baseline_backbone\\benchmark_gru_seed52",
+    "feature_set": "adas_only",
+    "model_name": "gru",
+    "epochs": 80,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "seed": 52,
+    "patience": 12,
+    "min_history": 1,
+    "num_workers": 0,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15
+  },
+  "feature_summary": {
+    "scalar_dim": 1,
+    "mri_dim": 0,
+    "fdg_dim": 0,
+    "abeta_dim": 0,
+    "input_dim": 1,
+    "scalar_cols": [
+      "ADAS-13"
+    ]
+  },
+  "split_summary": {
+    "train_patients": 2088,
+    "val_patients": 447,
+    "test_patients": 448,
+    "train_samples": 6644,
+    "val_samples": 1386,
+    "test_samples": 1398
+  }
+}

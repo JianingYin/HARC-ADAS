@@ -1,0 +1,28 @@
+{
+  "ablation_key": "B4_no_short_horizon_protection",
+  "ablation_id": "B4",
+  "display_name": "HARC_ADAS w/o short-horizon protection",
+  "component_status": "removed_short_horizon_protection",
+  "note": "Disable short-horizon protection: no deterministic horizon gate, no short-horizon safe loss, no short-horizon selection penalty, and no short/mid-specific tighter correction caps.",
+  "flags": [
+    "--no_horizon_gate",
+    "--short_horizon_safe_loss_weight",
+    "0.0",
+    "--short_selection_penalty_weight",
+    "0.0",
+    "--short_horizon_final_cap",
+    "3.0",
+    "--mid_horizon_final_cap",
+    "3.0",
+    "--long_horizon_final_cap",
+    "3.0"
+  ],
+  "train_seed": 42,
+  "split_seed": 42,
+  "oof_seed": 42,
+  "script_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\00_scripts\\train_HARC_ADAS_A2_v9_3_no_roi_transformer.py",
+  "data_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_roi.csv",
+  "split_json_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\HARC_ADAS_paper_experiments\\00_fixed_split\\fixed_patient_split_seed42.json",
+  "output_dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\03_ablation_study\\B4_no_short_horizon_protection",
+  "metrics_filename": "metrics_HARC_ADAS_A2_v9_3.json"
+}

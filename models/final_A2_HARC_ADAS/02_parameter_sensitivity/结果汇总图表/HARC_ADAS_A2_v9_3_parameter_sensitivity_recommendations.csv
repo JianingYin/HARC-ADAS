@@ -1,0 +1,5 @@
+﻿Experiment,Default_Value,Best_Overall_MAE_Value,Best_12m_MAE_Value,Best_>54m_MAE_Value,Best_Endpoint_MAE_Value,Recommendation
+Horizon gate minimum scale,0.25,0.25,0.40,0.25,0.50,Retain 0.25 as the default because it gives the best overall and >54m MAE while keeping short-horizon performance stable.
+Short-horizon final cap,0.75,1.00,1.00,0.75,1.00,"Retain 0.75 as a balanced default; 1.00 is slightly better on overall/12m/endpoint in seed42, but 0.75 is best on >54m and is more conservative."
+Short-horizon safe loss weight,0.25,0.40,0.40,0.25,0.40,Retain 0.25 as the default because it provides the best >54m and balanced overall performance; 0.40 improves 12m slightly but weakens long-horizon benefit.
+Long-horizon final cap,3.00,3.50,3.50,3.00,3.50,"Retain 3.00 as a conservative default; 3.50 slightly improves overall and endpoint, but 3.00 is best on >54m and imposes stronger long-horizon safety than no_cap."

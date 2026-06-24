@@ -1,0 +1,5 @@
+group_col,group,n,mean_base_abs_error,mean_corrected_abs_error,mean_gain,median_gain,helpful_rate,harmful_rate,neutral_rate,mean_abs_correction
+future_step,1,124,3.307399622240374,3.307399622240374,0.0,0.0,0.0,0.0,1.0,0.0
+future_step,2,104,4.019492764839759,4.019492764839759,0.0,0.0,0.0,0.0,1.0,0.0
+future_step,3,81,4.988569545981325,4.988569545981325,0.0,0.0,0.0,0.0,1.0,0.0
+future_step,4,57,5.220686236264414,5.220686236264414,0.0,0.0,0.0,0.0,1.0,0.0

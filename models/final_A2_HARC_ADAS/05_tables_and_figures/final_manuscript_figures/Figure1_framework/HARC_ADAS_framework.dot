@@ -1,0 +1,38 @@
+digraph HARC_ADAS {
+    rankdir=LR;
+    node [shape=box, fontname="Arial"];
+
+    ADAS [label="Longitudinal ADAS history"];
+    Backbone [label="ADAS-only GRU-D backbone"];
+    BasePred [label="Backbone prediction"];
+
+    CSF [label="CSF biomarkers"];
+    MRI [label="MRI ROI-derived features"];
+    FDG [label="FDG-PET ROI-derived features"];
+    ABETA [label="Aβ-PET ROI-derived features"];
+
+    CSFGate [label="Missingness-aware CSF gate"];
+    Memory [label="Historical image memory"];
+    Quality [label="Image quality / availability weights"];
+    ImgGate [label="Missingness-aware image gates"];
+    Residual [label="Modality-specific residual correction"];
+    Shortcut [label="Modality shortcut adapter"];
+    RawCorr [label="Raw residual correction"];
+    Horizon [label="Prediction horizon"];
+    HorizonScale [label="Horizon-aware correction scaling"];
+    ShortProtect [label="Short-horizon protection"];
+    FinalPred [label="Corrected ADAS prediction"];
+
+    ADAS -> Backbone -> BasePred;
+    CSF -> CSFGate -> Residual;
+    MRI -> Memory;
+    FDG -> Memory;
+    ABETA -> Memory;
+    Memory -> Quality -> ImgGate -> Residual;
+    Residual -> Shortcut -> RawCorr;
+    Horizon -> HorizonScale;
+    Horizon -> ShortProtect;
+    RawCorr -> HorizonScale -> ShortProtect;
+    BasePred -> FinalPred;
+    ShortProtect -> FinalPred;
+}

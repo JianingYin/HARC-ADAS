@@ -1,0 +1,76 @@
+{
+  "model_name": "lstm",
+  "feature_set": "adas_only",
+  "best_epoch": 23,
+  "best_val_mae": 3.3254730869046085,
+  "train": {
+    "loss": NaN,
+    "mae": 3.349110947823868,
+    "rmse": 4.6712628050121054,
+    "r2": 0.8398840664753566
+  },
+  "val": {
+    "loss": NaN,
+    "mae": 3.3254730869046085,
+    "rmse": 4.7430940827887,
+    "r2": 0.839623060331752
+  },
+  "test": {
+    "loss": NaN,
+    "mae": 3.3630846805881314,
+    "rmse": 4.696743729566405,
+    "r2": 0.8552578957103572
+  },
+  "baseline": {
+    "val_persistence": {
+      "loss": NaN,
+      "mae": 3.720158511371468,
+      "rmse": 5.177344639769739,
+      "r2": 0.8089123606399521
+    },
+    "test_persistence": {
+      "loss": NaN,
+      "mae": 3.741316931982634,
+      "rmse": 5.249731782825325,
+      "r2": 0.819167959276098
+    }
+  },
+  "config": {
+    "data_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_embeddings.xlsx",
+    "sheet_name": "master_with_embeddings",
+    "output_dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\baseline_backbone\\benchmark_lstm_seed62",
+    "feature_set": "adas_only",
+    "model_name": "lstm",
+    "epochs": 80,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "seed": 62,
+    "patience": 12,
+    "min_history": 1,
+    "num_workers": 0,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15
+  },
+  "feature_summary": {
+    "scalar_dim": 1,
+    "mri_dim": 0,
+    "fdg_dim": 0,
+    "abeta_dim": 0,
+    "input_dim": 1,
+    "scalar_cols": [
+      "ADAS-13"
+    ]
+  },
+  "split_summary": {
+    "train_patients": 2088,
+    "val_patients": 447,
+    "test_patients": 448,
+    "train_samples": 6595,
+    "val_samples": 1451,
+    "test_samples": 1382
+  }
+}

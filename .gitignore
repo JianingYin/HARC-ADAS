@@ -1,0 +1,81 @@
+ macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual env
+venv/
+.venv/
+
+# Cache
+.pytest_cache/
+
+# Logs
+*.log
+
+# Large datasets (modify if needed)
+data/
+datasets/
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+
+# =========================
+# IDE
+# =========================
+.idea/
+.vscode/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+.venv/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Model checkpoints
+# =========================
+*.pth
+*.pt
+*.ckpt
+
+# =========================
+# ADNI data (DO NOT upload)
+# =========================
+AD_multimodal_full_data_with_embeddings.csv
+ROI/
+
+# =========================
+# Outputs
+# =========================
+output/
+outputs/
+runs/
+logs/

@@ -1,0 +1,5 @@
+﻿Comparison,Finding,Interpretation
+B1 vs B0,Overall MAE improved from 4.7111 to 4.4608 (Δ=-0.2503); RMSE improved by -0.3610; R² increased by +0.0270.,Final HARC_ADAS provides clear added value over the ADAS-only GRU-D backbone.
+B2 vs B1,Removing shortcut adapter worsened overall MAE from 4.4608 to 4.4939 and CSF+image MAE from 5.0244 to 5.2303.,"The shortcut adapter stabilizes residual correction, especially for samples with imaging evidence."
+B3 vs B1,"Removing historical image memory left overall MAE nearly unchanged (4.4619 vs 4.4608), but effective imaging samples dropped from 64 to 45.",Historical image memory mainly increases usable imaging evidence; its overall impact is diluted because the test cohort is dominated by CSF-only samples.
+B4 vs B1,Removing short-horizon protection worsened overall MAE to 4.5857 and 12m MAE to 4.5151; harmful rate rose to 48.21% and mean absolute correction increased to 2.2251.,Short-horizon protection is essential for preventing over-correction and preserving short-term stability.

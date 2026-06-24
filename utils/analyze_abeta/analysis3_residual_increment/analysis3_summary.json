@@ -1,0 +1,14 @@
+{
+  "main_question": "After CSF explains part of the Aβ axis, does residual Aβ PET still explain ADAS residual or improve CSF-only correction?",
+  "key_files": [
+    "06_csf_plus_abeta_delta_summary.csv",
+    "07_abeta_residual_association_summary.csv",
+    "fig02_delta_mae_abeta_added_to_csf.png",
+    "fig03_residualized_abeta_pc1_vs_backbone_residual.png"
+  ],
+  "negative_delta_mae_means_abeta_improved_csf_only": true,
+  "n_next_visit_samples": 9428,
+  "n_patients": 2209,
+  "n_repeats": 5,
+  "note": "If residualized Aβ PC1 has near-zero correlation with backbone residual and CSF+Aβ does not improve CSF-only MAE, Aβ PET has weak independent residual value."
+}

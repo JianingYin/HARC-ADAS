@@ -1,0 +1,23 @@
+flowchart LR
+    A[Longitudinal ADAS history] --> B[ADAS-only GRU-D backbone]
+    B --> C[Backbone prediction]
+
+    D[CSF biomarkers] --> E[Missingness-aware CSF gate]
+    F[MRI ROI-derived features] --> G[Historical image memory]
+    H[FDG-PET ROI-derived features] --> G
+    I[Aβ-PET ROI-derived features] --> G
+
+    G --> J[Image quality / availability weights]
+    J --> K[Missingness-aware image gates]
+    E --> L[Modality-specific residual correction]
+    K --> L
+
+    L --> M[Modality shortcut adapter]
+    M --> N[Raw residual correction]
+
+    O[Prediction horizon] --> P[Horizon-aware correction scaling]
+    O --> Q[Short-horizon protection]
+    N --> P
+    P --> Q
+    C --> R[Corrected ADAS prediction]
+    Q --> R

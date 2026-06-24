@@ -1,0 +1,32 @@
+{
+  "Experiment": "short_horizon_final_cap",
+  "Parameter_Arg": "--short_horizon_final_cap",
+  "Parameter_Value": "0.75",
+  "Parameter_CLI_Value": "0.75",
+  "Default_v9_3": "0.75",
+  "Is_Default_v9_3": true,
+  "Train_Seed": 42,
+  "Split_Seed": 42,
+  "Run_Dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\02_parameter_sensitivity\\short_horizon_final_cap\\short_horizon_final_cap_0p75_seed42",
+  "Expected_Metrics_Path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\02_parameter_sensitivity\\short_horizon_final_cap\\short_horizon_final_cap_0p75_seed42\\split42_train42\\metrics_HARC_ADAS_A2_v9_3.json",
+  "Command": "C:\\Users\\yjn15\\.conda\\envs\\torchgpu\\python.exe F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\00_scripts\\train_HARC_ADAS_A2_v9_3_no_roi_transformer.py --data_path F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_roi.csv --split_seed 42 --train_seed 42 --oof_seed 42 --split_json_path F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\HARC_ADAS_paper_experiments\\00_fixed_split\\fixed_patient_split_seed42.json --output_dir F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\02_parameter_sensitivity\\short_horizon_final_cap\\short_horizon_final_cap_0p75_seed42 --no_transformer_adapter --short_horizon_final_cap 0.75",
+  "Command_List": [
+    "C:\\Users\\yjn15\\.conda\\envs\\torchgpu\\python.exe",
+    "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\00_scripts\\train_HARC_ADAS_A2_v9_3_no_roi_transformer.py",
+    "--data_path",
+    "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_roi.csv",
+    "--split_seed",
+    "42",
+    "--train_seed",
+    "42",
+    "--oof_seed",
+    "42",
+    "--split_json_path",
+    "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\HARC_ADAS_paper_experiments\\00_fixed_split\\fixed_patient_split_seed42.json",
+    "--output_dir",
+    "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\02_parameter_sensitivity\\short_horizon_final_cap\\short_horizon_final_cap_0p75_seed42",
+    "--no_transformer_adapter",
+    "--short_horizon_final_cap",
+    "0.75"
+  ]
+}

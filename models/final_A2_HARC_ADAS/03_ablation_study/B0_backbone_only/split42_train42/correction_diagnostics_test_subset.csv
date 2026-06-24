@@ -1,0 +1,8 @@
+group_col,group,n,mean_base_abs_error,mean_corrected_abs_error,mean_gain,median_gain,helpful_rate,harmful_rate,neutral_rate,mean_abs_correction
+subset,all,336,4.711110026439031,4.711110026439031,0.0,0.0,0.0,0.0,1.0,0.0
+subset,has_csf,336,4.711110026439031,4.711110026439031,0.0,0.0,0.0,0.0,1.0,0.0
+subset,has_any_image,64,5.537573399245739,5.537573399245739,0.0,0.0,0.0,0.0,1.0,0.0
+subset,has_any_extra,336,4.711110026439031,4.711110026439031,0.0,0.0,0.0,0.0,1.0,0.0
+subset,has_csf_only,272,4.516648056366865,4.516648056366865,0.0,0.0,0.0,0.0,1.0,0.0
+subset,has_image_only,0,,,,,,,,
+subset,has_csf_and_image,64,5.537573399245739,5.537573399245739,0.0,0.0,0.0,0.0,1.0,0.0

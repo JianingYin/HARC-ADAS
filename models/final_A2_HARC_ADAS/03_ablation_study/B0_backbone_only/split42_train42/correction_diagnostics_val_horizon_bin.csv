@@ -1,0 +1,6 @@
+group_col,group,n,mean_base_abs_error,mean_corrected_abs_error,mean_gain,median_gain,helpful_rate,harmful_rate,neutral_rate,mean_abs_correction
+horizon_bin,>54m,42,4.837630905877977,4.837630905877977,0.0,0.0,0.0,0.0,1.0,0.0
+horizon_bin,~12m,101,3.527657420847676,3.527657420847676,0.0,0.0,0.0,0.0,1.0,0.0
+horizon_bin,~24m,100,3.6368471473693846,3.6368471473693846,0.0,0.0,0.0,0.0,1.0,0.0
+horizon_bin,~36m,62,5.159090004890196,5.159090004890196,0.0,0.0,0.0,0.0,1.0,0.0
+horizon_bin,~48m,61,4.701243554099661,4.701243554099661,0.0,0.0,0.0,0.0,1.0,0.0

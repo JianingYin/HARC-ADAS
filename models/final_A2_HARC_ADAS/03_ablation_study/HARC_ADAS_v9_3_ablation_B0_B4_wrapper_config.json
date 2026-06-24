@@ -1,0 +1,114 @@
+{
+  "model_name": "HARC_ADAS",
+  "model_version": "v9.3",
+  "ablation_design": "B0-B4 final-model-centered ablation; ROI-token Transformer is excluded by design.",
+  "metrics_filename": "metrics_HARC_ADAS_A2_v9_3.json",
+  "script_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\00_scripts\\train_HARC_ADAS_A2_v9_3_no_roi_transformer.py",
+  "base_output_dir": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\final_A2_HARC_ADAS\\03_ablation_study",
+  "data_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\data\\AD_multimodal_master_table_with_roi.csv",
+  "split_json_path": "F:\\ADNI\\PredictionAD\\ADNI-MultiPredict\\models\\HARC_ADAS_paper_experiments\\00_fixed_split\\fixed_patient_split_seed42.json",
+  "split_seed": 42,
+  "train_seeds": [
+    42
+  ],
+  "oof_seed": 42,
+  "ablations": {
+    "B0_backbone_only": {
+      "id": "B0",
+      "display_name": "ADAS-only GRU-D backbone",
+      "folder": "B0_backbone_only",
+      "component_status": "baseline",
+      "note": "ADAS-only GRU-D backbone. Residual correction capacity is forced to zero so y_corrected equals y_backbone while preserving the common metrics format.",
+      "flags": [
+        "--max_abs_delta_csf",
+        "0.0",
+        "--max_abs_delta_img",
+        "0.0",
+        "--shortcut_scale_csf",
+        "0.0",
+        "--shortcut_scale_mri",
+        "0.0",
+        "--shortcut_scale_fdg",
+        "0.0",
+        "--shortcut_scale_abeta",
+        "0.0",
+        "--safe_correction_loss_weight",
+        "0.0",
+        "--short_horizon_safe_loss_weight",
+        "0.0",
+        "--direction_loss_weight",
+        "0.0",
+        "--shortcut_l2_weight",
+        "0.0",
+        "--shortcut_safe_loss_weight",
+        "0.0",
+        "--gate_l1",
+        "0.0",
+        "--image_gate_penalty",
+        "0.0",
+        "--delta_l2",
+        "0.0",
+        "--csf_image_overlap_penalty",
+        "0.0",
+        "--csf_image_corr_penalty",
+        "0.0",
+        "--correction_epochs",
+        "1",
+        "--correction_patience",
+        "1"
+      ]
+    },
+    "B1_final_HARC_ADAS": {
+      "id": "B1",
+      "display_name": "Final HARC_ADAS",
+      "folder": "B1_final_HARC_ADAS",
+      "component_status": "final_model",
+      "note": "Final HARC_ADAS v9.3. ROI-token Transformer is disabled; shortcut adapter, historical image memory, horizon-aware residual scaling and short-horizon protection are retained.",
+      "flags": []
+    },
+    "B2_no_shortcut_adapter": {
+      "id": "B2",
+      "display_name": "HARC_ADAS w/o modality shortcut adapter",
+      "folder": "B2_no_shortcut_adapter",
+      "component_status": "removed_shortcut_adapter",
+      "note": "Disable modality shortcut adapter and shortcut-specific regularization. The main gated residual heads are retained.",
+      "flags": [
+        "--no_modality_shortcut",
+        "--shortcut_l2_weight",
+        "0.0",
+        "--shortcut_safe_loss_weight",
+        "0.0"
+      ]
+    },
+    "B3_no_image_history_memory": {
+      "id": "B3",
+      "display_name": "HARC_ADAS w/o historical image memory",
+      "folder": "B3_no_image_history_memory",
+      "component_status": "removed_image_history_memory",
+      "note": "Disable time-decayed historical MRI/FDG/Aβ image memory. Only current imaging evidence can contribute to the image branches.",
+      "flags": [
+        "--no_image_history_memory"
+      ]
+    },
+    "B4_no_short_horizon_protection": {
+      "id": "B4",
+      "display_name": "HARC_ADAS w/o short-horizon protection",
+      "folder": "B4_no_short_horizon_protection",
+      "component_status": "removed_short_horizon_protection",
+      "note": "Disable short-horizon protection: no deterministic horizon gate, no short-horizon safe loss, no short-horizon selection penalty, and no short/mid-specific tighter correction caps.",
+      "flags": [
+        "--no_horizon_gate",
+        "--short_horizon_safe_loss_weight",
+        "0.0",
+        "--short_selection_penalty_weight",
+        "0.0",
+        "--short_horizon_final_cap",
+        "3.0",
+        "--mid_horizon_final_cap",
+        "3.0",
+        "--long_horizon_final_cap",
+        "3.0"
+      ]
+    }
+  }
+}

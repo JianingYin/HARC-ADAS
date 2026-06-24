@@ -1,0 +1,17 @@
+{
+  "model_sequence": [
+    "backbone",
+    "backbone_plus_csf",
+    "backbone_plus_csf_mri",
+    "backbone_plus_csf_mri_fdg",
+    "backbone_plus_csf_mri_fdg_abeta"
+  ],
+  "main_question": "Does Aβ PET provide conditional incremental value after CSF + MRI + FDG?",
+  "key_row_to_check": "backbone_plus_csf_mri_fdg -> backbone_plus_csf_mri_fdg_abeta in 05_sequential_delta_mae_summary.csv",
+  "negative_delta_mae_means_added_modality_improved": true,
+  "n_next_visit_samples": 9428,
+  "n_patients": 2209,
+  "n_repeats": 5,
+  "model_type": "hgb",
+  "note": "This is a controlled tabular residual screen from the master table. For final paper numbers, confirm with your locked GRU-D backbone pipeline."
+}

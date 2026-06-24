@@ -1,0 +1,102 @@
+v9.2 关键参数默认数值：
+horizon_gate_min_scale：                0.25
+short_horizon_final_cap：	               0.75
+short_horizon_safe_loss_weight：    0.25
+long_horizon_final_cap：                3.00
+
+
+所有参数设置：
+参数	                                            3-seed 主实验默认值
+horizon_gate_min_scale	            0.25
+horizon_gate_max_scale	            1.00
+horizon_gate_start_months	    12
+horizon_gate_end_months	             36
+short_horizon_safe_loss_weight	    0.25
+short_horizon_safe_months	    18
+short_horizon_final_cap	            0.75
+mid_horizon_final_cap          	    1.50
+long_horizon_final_cap	            3.00
+short_selection_penalty_weight	    0.10
+short_selection_margin	            0.03
+
+这 4 组参数实验的核心结论
+1. horizon_gate_min_scale
+
+总体看，0.25 仍然是最稳妥的默认值。
+
+0.25 给出了最好的 overall MAE
+0.25 也是最好的 >54m MAE
+0.40 和 0.50 很接近，但没有明显超越默认值
+0.30 整体最弱一些
+
+结论：保留 horizon_gate_min_scale = 0.25 是合理的。
+
+2. short_horizon_final_cap
+
+这里结果比较微妙：
+
+1.00 在 seed42 上有最好的 overall MAE / 12m MAE / endpoint MAE
+但 0.75 在 >54m MAE 上最好
+0.50 更保守，但 overall 没有优势
+
+结论：
+如果你强调“默认参数要更平衡、更保守”，那么保留 0.75 是合理的。
+如果你以后想做一个额外补充实验，1.00 是值得进一步验证的候选值。
+
+3. short_horizon_safe_loss_weight
+
+这里看起来：
+
+0.40 的 overall MAE 和 12m MAE 最好
+但 0.25 的 >54m MAE 更好，overall 也非常接近
+0.10 明显偏弱
+
+结论：
+0.25 仍然是一个很合理的默认值，因为它在短期和长期之间更平衡。
+如果要特别强调短期 12m，可以把 0.40 作为补充讨论。
+
+4. long_horizon_final_cap
+
+这里的结果是：
+
+3.50 在 overall / 12m / endpoint 上略好
+3.00 在 >54m 上最好
+no_cap 不推荐，因为 overall 变差，而且 correction 更激进
+
+结论：
+保留 long_horizon_final_cap = 3.00 是更保守、更安全的默认选择。
+3.50 可以作为一个“single-seed 下略优的候选值”讨论，但不建议直接替换默认值，除非你后续补多 seed。
+
+适合写进论文的总结性表述
+
+你可以这样写：
+
+We conducted one-factor-at-a-time sensitivity analyses on four key hyperparameters of HARC-ADAS A2/v9.3, including the minimum horizon gate scale, short-horizon final cap, short-horizon safe-loss weight, and long-horizon final cap. Overall, the model performance remained relatively stable around the default configuration, indicating that the proposed horizon-aware residual correction framework is not overly sensitive to modest hyperparameter perturbations.
+
+For horizon_gate_min_scale, the default value of 0.25 achieved the best overall MAE and the best long-horizon (>54m) MAE, supporting its use as the default setting. For short_horizon_final_cap, a value of 1.00 yielded slightly better short-horizon and overall performance in the single-seed sensitivity experiment, whereas the default value of 0.75 retained the best >54m MAE and represented a more conservative short-horizon protection strategy. For short_horizon_safe_loss_weight, the default value of 0.25 provided a balanced trade-off between short-term safety and long-term gain, while 0.40 slightly favored 12-month prediction. For long_horizon_final_cap, increasing the cap from 3.0 to 3.5 slightly improved overall and endpoint performance, but the default value of 3.0 preserved the best >54m MAE and imposed a safer constraint than removing the cap entirely.
+
+Taken together, these results support the final default configuration as a balanced choice that preserves short-horizon stability, maintains long-horizon benefit, and avoids overly aggressive residual correction.
+
+推荐的“参数敏感性结果”小节正文（中文版）：
+下面这段可以直接作为论文 **“参数敏感性结果”** 小节正文使用。模型名称我统一写成 **HARC_ADAS**。
+
+---
+
+## 参数敏感性分析
+
+为评估 HARC_ADAS 对关键 horizon-aware correction 参数的稳定性，本研究进一步进行了单因素参数敏感性实验。所有实验均固定使用相同的患者级数据划分，即 `split_seed = 42`，并固定训练随机种子为 `train_seed = 42`。在每组实验中，仅改变一个目标参数，其余参数均保持为最终 HARC_ADAS 默认配置。需要强调的是，该实验主要用于检验模型对关键安全校准参数的鲁棒性，而不是基于测试集重新选择最优超参数。
+
+总体来看，HARC_ADAS 在四组关键参数扰动下均保持了相对稳定的预测性能。不同参数设置下，测试集整体 MAE 大致分布在 4.4533 至 4.4993 之间，均优于 ADAS-only backbone 的测试 MAE 4.7111。这说明 HARC_ADAS 的性能提升并不依赖于某一个单一参数的偶然取值，而是在默认参数附近具有较好的稳定性。同时，模型的主要收益仍集中在长期预测、endpoint 预测和轨迹斜率预测上，而短期 12 个月预测整体保持稳定，未出现明显的系统性退化。
+
+首先，对于 `horizon_gate_min_scale`，默认值 0.25 在整体 MAE 和长期预测上表现最优。具体来说，当 `horizon_gate_min_scale = 0.25` 时，HARC_ADAS 的整体测试 MAE 为 4.4608，>54 个月 MAE 为 3.8121，均为该参数组中的最佳结果。将该参数增大至 0.30、0.40 或 0.50 后，模型整体性能仍保持优于 backbone，但整体 MAE 分别变化为 4.4953、4.4713 和 4.4629，长期 >54 个月 MAE 也均未超过默认值。该结果说明，在短期预测阶段保持较低的 residual correction 起始强度有助于避免过早、过强的残差修正，从而维持整体和长期预测的平衡。因此，默认设置 `horizon_gate_min_scale = 0.25` 是合理的。
+
+其次，对于 `short_horizon_final_cap`，模型在 0.50 至 1.00 的范围内表现较为稳定。当该参数设为 1.00 时，模型在单随机种子实验中取得了略低的整体 MAE，为 4.4559，同时 12 个月 MAE 为 4.1611，endpoint MAE 为 5.7085，均略优于默认设置。然而，默认值 0.75 在 >54 个月 MAE 上表现最佳，达到 3.8121，而 1.00 对应的 >54 个月 MAE 为 3.8385。考虑到该参数的设计目标是限制短期 horizon 下的过度修正，默认值 0.75 在保持短期稳定性的同时，也保留了更好的长期预测收益。因此，本研究仍保留 `short_horizon_final_cap = 0.75` 作为最终默认配置，而将 1.00 视为一个在单种子实验中略有潜力、但需要进一步多随机种子验证的候选设置。
+
+第三，对于 `short_horizon_safe_loss_weight`，较小的权重 0.10 表现相对较弱，其整体 MAE 为 4.4992，>54 个月 MAE 为 3.9881，endpoint MAE 为 5.8201，说明短期安全约束不足时，模型整体和长期预测稳定性均有所下降。将该权重增大至 0.40 后，模型在 12 个月预测上取得更好的 MAE，为 4.1470，同时整体 MAE 也略低，为 4.4579。然而，默认值 0.25 在 >54 个月预测上表现最好，MAE 为 3.8121，并且整体 MAE 仍保持在 4.4608 的较优水平。该结果表明，更强的短期安全损失可以进一步保护短期预测，但可能会削弱一部分长期预测收益。综合短期稳定性与长期改善效果，`short_horizon_safe_loss_weight = 0.25` 仍然是更平衡的默认选择。
+
+最后，对于 `long_horizon_final_cap`，实验结果显示保留长期 residual correction 上界是必要的。当该参数从默认值 3.00 增大至 3.50 时，模型整体 MAE 从 4.4608 略降至 4.4533，endpoint MAE 也从 5.7552 降至 5.6978，提示适度放宽长期 correction 上界可能在部分指标上带来轻微收益。然而，默认值 3.00 在 >54 个月预测上仍表现最好，MAE 为 3.8121，而 3.50 和 no cap 分别为 3.8524 和 3.8791。更重要的是，去除长期 correction 上界后，模型整体 MAE 上升至 4.4849，RMSE 和 R² 也相应变差，同时 mean absolute correction 增大至 1.7807，高于默认设置下的 1.5906。这说明不加限制的长期残差修正会使模型 correction 更激进，并不一定带来更好的长期预测表现。因此，默认设置 `long_horizon_final_cap = 3.00` 作为一种更保守、更稳定的长期 correction 约束是合理的。
+
+从 correction behavior 的角度看，HARC_ADAS 在默认配置下的 helpful correction rate 为 57.14%，harmful correction rate 为 42.86%，mean absolute correction 为 1.5906。不同参数扰动下，helpful rate 整体维持在相近范围内，说明模型的残差修正行为相对稳定。相比之下，去除 long-horizon cap 后 mean absolute correction 明显增大，且 helpful rate 下降至 55.36%，进一步支持了对长期 residual correction 进行约束的必要性。
+
+综上，参数敏感性实验表明，HARC_ADAS 对关键 horizon-aware correction 参数整体不敏感，默认参数附近的性能较为稳定。虽然个别非默认参数在单一指标上取得了轻微优势，例如 `short_horizon_final_cap = 1.00` 在整体 MAE 和 endpoint MAE 上略优，`long_horizon_final_cap = 3.50` 在整体和 endpoint 指标上略优，但这些收益均较小，且仅基于单随机种子实验。相比之下，最终默认配置在短期保护、长期预测收益、endpoint / slope 稳定性以及 correction magnitude 控制之间取得了更平衡的结果。因此，本研究保留预设的默认参数组合作为最终 HARC_ADAS 配置，而不基于单种子参数敏感性实验重新调优模型。
+
